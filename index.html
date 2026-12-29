@@ -7,7 +7,7 @@
 
 <title>Jinping (Elsa) Sun | Law, Technology & Governance</title>
 
-<meta name="description" content="Academic website of Jinping Elsa Sun, exploring law, technology, intellectual property and governance.">
+<meta name="description" content="Personal academic website of Jinping Elsa Sun, exploring law, artificial intelligence, intellectual property, digital markets and governance.">
 
 <style>
 :root {
@@ -18,9 +18,13 @@
   --line: #dddeda;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+}
 
 body {
   margin: 0;
@@ -32,14 +36,14 @@ body {
 }
 
 nav {
-  background: #ffffff;
+  background: white;
   border-bottom: 1px solid var(--line);
-  padding: 18px 6%;
+  padding: 20px 6%;
   display: flex;
   justify-content: space-between;
   align-items: center;
   flex-wrap: wrap;
-  gap: 15px;
+  gap: 16px;
 }
 
 nav a {
@@ -51,41 +55,56 @@ nav a {
 
 .brand {
   font-weight: bold;
-  font-size: 20px;
+  font-size: 21px;
   color: var(--navy);
 }
 
 main {
-  max-width: 940px;
+  max-width: 1080px;
   margin: auto;
-  padding: 65px 30px;
+  padding: 65px 32px;
 }
 
-h1 {
+.hero {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 55px;
+  align-items: start;
+}
+
+.profile-photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: 43% 18%;
+  border-radius: 4px;
+}
+
+.profile-name {
   color: var(--navy);
-  font-size: clamp(36px, 6vw, 54px);
-  font-weight: normal;
-  line-height: 1.2;
-  margin-bottom: 12px;
+  font-size: 20px;
+  margin-top: 18px;
+  margin-bottom: 4px;
 }
 
-h2 {
-  color: var(--navy);
-  font-size: 29px;
-  font-weight: normal;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 12px;
-}
-
-h3 {
-  color: var(--navy);
-  font-size: 21px;
-  margin-bottom: 5px;
-}
-
-.subtitle {
-  font-size: 23px;
+.affiliation {
   color: var(--muted);
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.profile-links {
+  border-top: 1px solid var(--line);
+  margin-top: 20px;
+  padding-top: 15px;
+}
+
+.profile-links a {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 14px;
+  text-decoration: none;
 }
 
 .eyebrow {
@@ -96,6 +115,35 @@ h3 {
   color: var(--muted);
 }
 
+h1 {
+  color: var(--navy);
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: normal;
+  line-height: 1.2;
+  margin: 15px 0;
+}
+
+.subtitle {
+  color: var(--muted);
+  font-size: 22px;
+  margin-bottom: 25px;
+}
+
+h2 {
+  color: var(--navy);
+  font-size: 28px;
+  font-weight: normal;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 12px;
+}
+
+h3 {
+  color: var(--navy);
+  font-size: 20px;
+  font-weight: normal;
+  margin-bottom: 5px;
+}
+
 section {
   margin-top: 55px;
   scroll-margin-top: 25px;
@@ -103,47 +151,71 @@ section {
 
 .hero {
   margin-top: 0;
-  padding-bottom: 25px;
+}
+
+.research-item {
+  padding: 8px 0 20px;
+  border-bottom: 1px solid var(--line);
+}
+
+.research-item p {
+  margin-top: 8px;
 }
 
 .tag {
   display: inline-block;
-  padding: 5px 13px;
-  margin: 4px;
+  padding: 4px 12px;
+  margin: 4px 4px 4px 0;
   border: 1px solid var(--line);
   border-radius: 3px;
+  font-size: 13px;
+}
+
+.date {
+  color: var(--muted);
   font-size: 14px;
 }
 
-.project {
-  padding: 12px 0 22px;
-  border-bottom: 1px solid var(--line);
+a {
+  color: #315e83;
 }
 
-.status {
-  color: var(--muted);
-  font-family: Arial, sans-serif;
-  font-size: 11px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
+a:hover {
+  text-decoration: underline;
 }
-
-a { color: #315e83; }
-
-a:hover { text-decoration: underline; }
 
 footer {
   border-top: 1px solid var(--line);
   padding: 30px;
   text-align: center;
-  font-size: 14px;
+  font-size: 13px;
   color: var(--muted);
 }
 
-@media (max-width: 600px) {
-  main { padding: 35px 22px; }
-  nav { padding: 15px 22px; }
-  nav a { margin-right: 10px; }
+@media (max-width: 700px) {
+  main {
+    padding: 35px 22px;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 30px;
+  }
+
+  .profile {
+    max-width: 230px;
+    margin: auto;
+    text-align: center;
+  }
+
+  nav {
+    padding: 15px 22px;
+  }
+
+  nav a {
+    margin-right: 10px;
+    font-size: 14px;
+  }
 }
 </style>
 </head>
@@ -152,6 +224,7 @@ footer {
 
 <nav>
   <div class="brand">Jinping Sun</div>
+
   <div>
     <a href="#about">About</a>
     <a href="#research">Research</a>
@@ -165,128 +238,171 @@ footer {
 
 <section class="hero" id="about">
 
-  <div class="eyebrow">Academic Profile</div>
+  <aside class="profile">
 
-  <h1>Jinping (Elsa) Sun</h1>
+    <img
+      src="profile.jpg"
+      alt="Portrait of Jinping Elsa Sun"
+      class="profile-photo"
+    >
 
-  <div class="subtitle">
-    Law, Technology & Governance
-  </div>
+    <div class="profile-name">
+      Jinping (Elsa) Sun
+    </div>
 
-  <p>
-    I am a law student at Peking University School of
-    Transnational Law, pursuing dual training in Chinese
-    and U.S. law.
-  </p>
+    <div class="affiliation">
+      Peking University<br>
+      School of Transnational Law<br>
+      Shenzhen, China
+    </div>
 
-  <p>
-    My research interests lie at the intersection of law,
-    technology, and governance, with a particular focus on
-    how artificial intelligence and digital platforms
-    reshape legal institutions, intellectual property
-    rights, and market behavior.
-  </p>
+    <div class="profile-links">
+      <a href="https://github.com/elsajinpingsun">
+        GitHub
+      </a>
 
-  <p>
-    Building on my background in comparative law,
-    international legal institutions, and collaborative
-    academic research, I am particularly interested in
-    integrating doctrinal legal analysis with empirical
-    approaches to understanding how law operates in practice.
-  </p>
+      <a href="#contact">
+        Academic Contact
+      </a>
+    </div>
+
+  </aside>
 
   <div>
-    <span class="tag">Artificial Intelligence</span>
-    <span class="tag">Intellectual Property</span>
-    <span class="tag">Digital Markets</span>
-    <span class="tag">Comparative Law</span>
-    <span class="tag">Empirical Legal Studies</span>
+
+    <div class="eyebrow">
+      Welcome to my academic website
+    </div>
+
+    <h1>Jinping (Elsa) Sun</h1>
+
+    <div class="subtitle">
+      Law, Technology & Governance
+    </div>
+
+    <p>
+      I am a law student at Peking University School
+      of Transnational Law, pursuing dual training
+      in Chinese and U.S. law.
+    </p>
+
+    <p>
+      My academic interests lie at the intersection
+      of law, technology, and governance. I am
+      particularly interested in how emerging
+      technologies reshape legal rights, market
+      behavior, and institutional governance.
+    </p>
+
+    <p>
+      Drawing on my background in comparative law
+      and transnational legal institutions, I seek
+      to connect doctrinal legal analysis with
+      empirical approaches to understanding how
+      law operates in practice.
+    </p>
+
+    <p>
+      I value intellectual curiosity, methodological
+      rigor, and interdisciplinary collaboration.
+    </p>
+
+    <div>
+      <span class="tag">AI Governance</span>
+      <span class="tag">Intellectual Property</span>
+      <span class="tag">Digital Markets</span>
+      <span class="tag">Comparative Law</span>
+      <span class="tag">Empirical Legal Studies</span>
+    </div>
+
   </div>
 
 </section>
 
 <section id="research">
 
-  <h2>Research Interests & Projects</h2>
+  <h2>Research Interests</h2>
 
-  <div class="project">
-    <div class="status">Research direction</div>
+  <div class="research-item">
 
-    <h3>Generative AI and Brand Identity</h3>
+    <h3>Artificial Intelligence & Intellectual Property</h3>
 
     <p>
-      Can generative AI reproduce distinctive commercial
-      expression without explicitly using brand names or
-      logos? I am interested in exploring the implications
-      of this phenomenon for trademark distinctiveness,
-      source identification, and consumer confusion.
+      The implications of artificial intelligence
+      for creativity, innovation, copyright,
+      trademarks, and the evolution of intellectual
+      property protection.
     </p>
+
   </div>
 
-  <div class="project">
-    <div class="status">Research interest</div>
+  <div class="research-item">
 
-    <h3>Artificial Intelligence, Style and Copyright</h3>
+    <h3>Digital Markets & Platform Governance</h3>
 
     <p>
-      Exploring the relationship between generative AI,
-      artistic style, creativity, and the boundaries of
-      copyright protection.
+      The relationship between digital technologies,
+      private governance, market structures, and
+      regulatory institutions.
     </p>
+
   </div>
 
-  <div class="project">
-    <div class="status">Research interest</div>
+  <div class="research-item">
 
-    <h3>Platform Governance and Copyright Enforcement</h3>
+    <h3>Comparative Law & Transnational Legal Institutions</h3>
 
     <p>
-      Examining automated copyright enforcement mechanisms,
-      including YouTube Content ID, and their implications
-      for private governance and creators' rights.
+      Comparative approaches to legal governance,
+      institutional design, international dispute
+      resolution, and the operation of law across
+      jurisdictions.
     </p>
+
   </div>
 
-  <div class="project">
-    <div class="status">Research background</div>
+  <div class="research-item">
 
-    <h3>Transnational Legal Institutions</h3>
+    <h3>Empirical & Interdisciplinary Legal Research</h3>
 
     <p>
-      Exploring comparative judicial governance,
-      international commercial courts, international
-      arbitration, and the institutional design of
-      dispute resolution mechanisms.
+      Exploring how empirical and interdisciplinary
+      methods can complement doctrinal legal
+      scholarship and contribute to evidence-informed
+      regulatory design.
     </p>
+
   </div>
 
 </section>
 
 <section id="experience">
 
-  <h2>Research Experience</h2>
+  <h2>Selected Research Experience</h2>
 
   <h3>Research Assistant to Professor Susan Finder</h3>
 
   <p>
-    Research on Chinese judicial governance, international
-    commercial courts, judicial policy, and the systematic
-    classification of legal materials.
+    Research on Chinese judicial governance,
+    international commercial courts, judicial
+    policy, and the systematic analysis of
+    legal materials.
   </p>
 
   <h3>Research Assistant to Professor Kevin Gray</h3>
 
   <p>
     Research relating to international investment
-    arbitration, ICSID procedural rules, fact-finding,
-    and comparative dispute resolution mechanisms.
+    arbitration, procedural rules, fact-finding,
+    and comparative dispute resolution.
   </p>
 
   <h3>Regional and Comparative Law Research</h3>
 
   <p>
     Research on international investment arbitration,
-    legal institutions, and comparative legal analysis.
+    comparative legal institutions, and
+    transnational dispute resolution.
   </p>
 
 </section>
@@ -297,17 +413,19 @@ footer {
 
   <h3>Peking University</h3>
 
+  <div class="date">2023–2027 (expected)</div>
+
   <p>
     School of Transnational Law<br>
-    Dual training in Chinese and U.S. law<br>
-    2023–2027 (expected)
+    Dual training in Chinese and U.S. law
   </p>
 
   <h3>Shandong Agricultural University</h3>
 
+  <div class="date">2015–2019</div>
+
   <p>
-    B.A. in English Literature<br>
-    2015–2019
+    B.A. in English Literature
   </p>
 
 </section>
@@ -317,10 +435,11 @@ footer {
   <h2>Teaching & Academic Engagement</h2>
 
   <p>
-    Before pursuing legal studies, I worked as an English
-    teacher. My teaching experience continues to inform
-    my interest in academic communication, interdisciplinary
-    learning, and making complex ideas accessible.
+    Before pursuing legal studies, I worked as
+    an English teacher. This experience continues
+    to shape my approach to academic communication,
+    interdisciplinary learning, and making complex
+    ideas accessible.
   </p>
 
 </section>
@@ -331,8 +450,8 @@ footer {
 
   <p>
     I welcome academic exchanges and conversations
-    concerning law, technology, and interdisciplinary
-    legal research.
+    concerning law, technology, governance,
+    and interdisciplinary legal research.
   </p>
 
   <p>
@@ -346,7 +465,7 @@ footer {
 </main>
 
 <footer>
-  © 2027 Jinping (Elsa) Sun
+  &copy; Jinping (Elsa) Sun
   <br>
   Law, Technology & Governance
 </footer>
